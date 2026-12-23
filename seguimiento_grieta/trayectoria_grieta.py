@@ -1,12 +1,19 @@
-"""Largo de la grieta siguiendo su recorrido (no solo su altura), sobre la máscara que entrega vision_grieta.py.
+"""Largo de la grieta siguiendo su trayectoria (no solo su altura), sobre la máscara que ya entrega vision_grieta.py.
 
-El largo es el recorrido desde la punta del corte inicial. Para cada cuadro se calculan cuatro medidas, para
-poder compararlas:
-  1. vertical      altura del frente sobre el corte inicial;
+Pedido de los profesores en la clase del 18-11-2026 (grabación "optimización entrega...", minutos 3:07 a 4:01 y
+13:00 a 17:59): el crecimiento de grieta es el recorrido desde la punta original, no el desplazamiento vertical;
+tomar el punto central entre el borde izquierdo y el derecho, sumar la distancia entre cada punto y el anterior
+("suma vectorial"), quedarse con la rama más larga si hay dos, y dibujar el recorrido para comprobarlo.
+
+Este módulo no cambia vision_grieta.py: usa su calibración, su sincronización y su máscara de grieta abierta, y
+agrega cuatro medidas del mismo cuadro para poder compararlas:
+  1. vertical      altura del frente sobre el corte inicial (lo entregado el 18-11);
   2. trayectoria   línea central de la grieta (esqueleto), camino más largo desde el corte inicial, medido como
-                   suma de tramos rectos cortos. Es la medida principal;
-  3. por filas     el punto medio entre los dos bordes en cada fila, sumando tramo a tramo;
-  4. bordes        el largo del borde izquierdo y el del derecho, de la fila de origen a la punta, y su promedio.
+                   suma de tramos rectos cortos;
+  3. por filas     el punto medio entre los dos bordes en cada fila, sumando tramo a tramo (la idea tal como se
+                   dibujó en la pizarra);
+  4. bordes        el largo del borde izquierdo y el del derecho, de la fila de origen a la punta, y su promedio
+                   (la alternativa "irse por el borde" o "perímetro sobre dos" conversada en clase).
 """
 from collections import deque
 

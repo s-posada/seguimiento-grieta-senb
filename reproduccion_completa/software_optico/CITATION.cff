@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Si usas este programa, cítalo así."
+title: "Seguimiento de grieta en video para probetas SENB"
+version: 0.2.0
+license: MIT
+repository-code: "https://github.com/s-posada/seguimiento-grieta-senb"
+authors:
+  - family-names: Posada
+    given-names: Sebastián
+    affiliation: Universidad de Concepción
+  - family-names: Sánchez
+    given-names: Yenny
+    affiliation: Universidad de Concepción

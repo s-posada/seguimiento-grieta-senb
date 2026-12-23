@@ -1,16 +1,14 @@
-"""Grieta abierta en cada cuadro del video de un ensayo de flexión en tres puntos (probeta SENB), con OpenCV.
+"""Medición del avance de grieta en los videos del segundo ensayo SENB (OpenCV, sin entrenamiento).
 
-No usa redes neuronales ni entrenamiento. Hace cuatro cosas:
-- calibrar: en el primer cuadro busca los bordes de la probeta, la escala (mm por píxel, a partir del alto W de
-  la probeta), el centro de la muesca y la fila del corte inicial a0;
-- seguir_cabezal y sincronizar: sigue el cabezal de la máquina en el video y une el reloj del video con la
-  bajada del cabezal que entrega la máquina de ensayo;
-- frentes_region: separa por color la grieta abierta (fondo rojo u hendidura oscura) y la zona blanca;
-- medir_video: avance vertical de la grieta contra la bajada del cabezal.
-
-Supuestos fijos de esta versión, que hay que cambiar para otro montaje: cuadros de 640 px de ancho con la
-probeta horizontal y la muesca abajo, fondo rojo detrás de la probeta, W = 20 mm, a0 = 10 mm y cabezal a
-10 mm/min.
+Versión del 12-11-2026, después de la auditoría. Cambios respecto de la versión del 11-11:
+- una sola escala (mm por píxel) para todo, la que da el alto de la probeta (W = 20 mm);
+- el avance de la grieta se mide desde el corte inicial de diseño (a0 = 10 mm desde el borde con muesca)
+  en las 12 probetas, se vea o no el corte de bisturí en el primer cuadro;
+- se leen todos los cuadros guardados con su hora real (el archivo declara 25 cuadros por segundo,
+  pero la cámara guardó cerca de uno cada 0,08 s);
+- la sincronización sale de seguir el cabezal en el video (baja a velocidad constante y se detiene
+  cuando termina el ensayo);
+- la zona blanca se informa como área (mm²), no como largo.
 """
 import cv2
 import numpy as np

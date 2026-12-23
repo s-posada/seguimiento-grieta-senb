@@ -3,3 +3,5 @@ scipy
 pandas
 opencv-python
 scikit-image
+
+xlrd

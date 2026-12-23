@@ -1,5 +1,10 @@
 # Seguimiento de grieta en video para probetas SENB
 
+## Código completo de los artículos
+
+El [paquete de reproducción](reproduccion_completa/README.md) reúne el análisis de fractura, el seguimiento óptico, la medición de abertura y el cuaderno ejecutado de ambos artículos. El [índice de archivos](reproduccion_completa/INDICE_ARCHIVOS.md) describe el contenido. Para repetir todos los análisis se requieren los insumos de ensayo indicados en esa carpeta.
+
+
 Programa en Python que mide cuánto crece una grieta durante un ensayo de flexión en tres puntos, a partir del video del ensayo. Mide el largo por el recorrido de la grieta y no solo por su altura, así que sirve también cuando la grieta avanza en diagonal o en zigzag.
 
 Lo escribimos para probetas SENB (viga con una muesca en un borde) de PLA impreso en 3D, en el curso Mecánica de Materiales de la Universidad de Concepción.
@@ -112,4 +117,24 @@ Sebastián Posada y Yenny Sánchez, Universidad de Concepción, 2026.
 
 ## Licencia
 
-MIT. El texto completo está en el archivo `LICENSE`.
+La licencia MIT corresponde al programa de seguimiento óptico. El texto completo está en el archivo `LICENSE`.
+
+
+## Medición de abertura en la versión 0.2.0
+
+Instala las dependencias con `python -m pip install -r requirements.txt`.
+Para procesar una probeta se necesita su video lateral y el registro de la máquina de ensayo en formato `.xls`.
+Indica la hoja correspondiente a la probeta. Después de las tres filas iniciales, la primera columna
+contiene el desplazamiento en mm y la segunda la fuerza en N.
+
+```text
+python ejemplos/medir_abertura.py VIDEO.avi REGISTRO.xls B_001 resultados/B_001.csv
+```
+
+Si tienes el desplazamiento terminal archivado para el análisis, pásalo con la opción `--desplazamiento-final` en mm. Para B_001 en el estudio, el valor fue 10,4419 mm (escribe `10.4419` en el comando).
+
+La salida contiene tiempo, desplazamiento del travesaño, fuerza asignada, recorrido visible,
+abertura en la base del corte, abertura local y abertura de la boca de la entalla (CMOD).
+Los valores fuera del encuadre se representan como `nan`. El código conserva la geometría
+y la calibración nominales del montaje SENB del estudio. El archivo de publicación contiene
+el código fuente, sus dependencias y ejemplos de uso.

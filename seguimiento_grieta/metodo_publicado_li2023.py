@@ -1,4 +1,4 @@
-"""Largo de grieta según un método ya publicado, para compararlo con el nuestro sobre la misma mancha de grieta.
+"""Largo de grieta según un método ya publicado, para compararlo con el mío sobre la misma mancha de grieta.
 
 Fuente: Z. Li, C. Yin y X. Zhang, "Crack Segmentation Extraction and Parameter Calculation of Asphalt Pavement
 Based on Image Processing", Sensors 23 (2023) 9161, https://doi.org/10.3390/s23229161, sección 4.3.
@@ -45,7 +45,7 @@ def quitar_rebabas(esq, umbral=UMBRAL_REBABA_PX):
 def largo_li2023(mancha, umbral=UMBRAL_REBABA_PX, esqueleto=None):
     """Largo en píxeles según la ecuación 14, antes de multiplicar por la escala. Devuelve también el esqueleto
     limpio para poder dibujarlo. `mancha` es la grieta sobre el corte inicial. Si se entrega `esqueleto`, se usa
-    ese en vez de calcularlo (sirve para darle al método el mismo esqueleto que usa el nuestro)."""
+    ese en vez de calcularlo (sirve para darle al método el mismo esqueleto que usa el mío)."""
     esq = skeletonize(np.asarray(mancha, bool)) if esqueleto is None else np.asarray(esqueleto, bool)   # Zhang y Suen
     limpio = quitar_rebabas(esq, umbral)
     return float(limpio.sum()), limpio
@@ -54,7 +54,7 @@ def largo_li2023(mancha, umbral=UMBRAL_REBABA_PX, esqueleto=None):
 def mancha_sobre_el_corte(grieta, fila_origen):
     """La misma preparación que hace trayectoria_grieta.medidas_del_cuadro antes de medir: se queda con la mancha
     unida a la fila del corte inicial y entrega (a) la parte que queda sobre esa fila y (b) el esqueleto que usa
-    nuestro método, que sale de la mancha alargada 80 filas hacia abajo y recortada en la fila del corte."""
+    mi método, que sale de la mancha alargada 80 filas hacia abajo y recortada en la fila del corte."""
     alto = grieta.shape[0]
     fila_origen = int(round(fila_origen))
     if fila_origen < 1 or not grieta[:min(fila_origen, alto)].any():
